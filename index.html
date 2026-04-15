@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MS MART</title>
+  <style>
+    :root {
+      --primary: #ff7a00;
+      --primary-dark: #e56700;
+      --primary-soft: #fff0e2;
+      --bg: #fff8f2;
+      --card: #ffffff;
+      --text: #222222;
+      --sub: #6b6b6b;
+      --line: #f2d7bc;
+      --success: #169c52;
+      --shadow: 0 12px 28px rgba(255, 122, 0, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: linear-gradient(180deg, #fff4ea 0%, #fffaf6 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      position: relative;
+      padding-bottom: 96px;
+    }
+
+    .topbar {
+      padding: 18px 18px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .topbar-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .topbar-label {
+      font-size: 12px;
+      color: var(--sub);
+    }
+
+    .topbar-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .topbar-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary) 0%, #ff9a36 100%);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .content {
+      padding: 0 16px 24px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, var(--primary) 0%, #ff9e41 100%);
+      color: white;
+      border-radius: 28px;
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      top: -38px;
+      right: -42px;
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      opacity: 0.95;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-desc {
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 1.55;
+      opacity: 0.95;
+      max-width: 280px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .summary-box {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 18px;
+      padding: 12px 10px;
+      backdrop-filter: blur(4px);
+    }
+
+    .summary-label {
+      font-size: 11px;
+      opacity: 0.9;
+      margin-bottom: 5px;
+    }
+
+    .summary-value {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .section {
+      margin-top: 16px;
+      background: var(--card);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+      border: 1px solid rgba(255, 122, 0, 0.08);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 12px;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--sub);
+      white-space: nowrap;
+    }
+
+    .product-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .product-card {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #fffdfa;
+    }
+
+    .product-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .product-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: var(--primary-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .product-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .product-name {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .product-desc {
+      font-size: 12px;
+      color: var(--sub);
+    }
+
+    .product-price {
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 18px;
+      white-space: nowrap;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .stat-card {
+      background: #fffaf6;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 15px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--sub);
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      transition: transform 0.15s ease;
+    }
+
+    .stat-value.bump {
+      transform: scale(1.08);
+    }
+
+    .point-text {
+      color: var(--success);
+    }
+
+    .progress-wrap {
+      margin-top: 16px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--sub);
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 14px;
+      background: #ffe4ca;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary) 0%, #ffb15d 100%);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .milestones {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .milestone {
+      padding: 11px 8px;
+      text-align: center;
+      border-radius: 16px;
+      font-size: 12px;
+      border: 1px solid var(--line);
+      background: #fffaf5;
+      line-height: 1.45;
+    }
+
+    .milestone.done {
+      background: rgba(255, 122, 0, 0.12);
+      border-color: rgba(255, 122, 0, 0.35);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .guide-box {
+      margin-top: 16px;
+      background: #fff4ea;
+      border-radius: 18px;
+      padding: 14px;
+      border: 1px dashed rgba(255,122,0,0.4);
+      font-size: 13px;
+      line-height: 1.6;
+      color: #7a4b1d;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 14px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .primary-btn {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 8px 18px rgba(255,122,0,0.18);
+    }
+
+    .secondary-btn {
+      background: #fff1e4;
+      color: var(--primary-dark);
+      border: 1px solid rgba(255, 122, 0, 0.18);
+    }
+
+    .coupon-card {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 18px;
+      background: linear-gradient(180deg, #fffaf6 0%, #fff2e6 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .coupon-card.active {
+      box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.12);
+      animation: pulse 1.4s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 122, 0, 0.22); }
+      70% { box-shadow: 0 0 0 12px rgba(255, 122, 0, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 122, 0, 0); }
+    }
+
+    .coupon-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255,122,0,0.12);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .coupon-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .coupon-title {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .coupon-status {
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(255, 122, 0, 0.15);
+      color: var(--primary-dark);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .coupon-discount {
+      margin: 8px 0 10px;
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--primary-dark);
+      letter-spacing: -0.04em;
+    }
+
+    .coupon-desc {
+      font-size: 13px;
+      color: var(--sub);
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    .coupon-benefits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .benefit-tag {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: white;
+      border: 1px solid #f0d5bc;
+      font-size: 12px;
+      color: #7a4b1d;
+      font-weight: 700;
+    }
+
+    .barcode {
+      padding: 16px 14px 10px;
+      background: white;
+      border-radius: 18px;
+      border: 1px solid #ececec;
+    }
+
+    .bars {
+      height: 84px;
+      display: flex;
+      align-items: stretch;
+      gap: 2px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .bar {
+      background: #111;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .barcode-number {
+      text-align: center;
+      font-family: monospace;
+      font-size: 16px;
+      letter-spacing: 3px;
+      word-break: break-all;
+    }
+
+    .coupon-meta {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--sub);
+      line-height: 1.6;
+    }
+
+    .coupon-empty {
+      font-size: 14px;
+      color: var(--sub);
+      line-height: 1.6;
+      padding: 10px 0 4px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(0,0,0,0.06);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 10px 8px 18px;
+      z-index: 30;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: #8b8b8b;
+      font-weight: 600;
+    }
+
+    .nav-item.active {
+      color: var(--primary-dark);
+    }
+
+    .nav-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+    }
+
+    .nav-item.active .nav-icon {
+      background: var(--primary-soft);
+    }
+
+    .toast-wrap {
+      position: fixed;
+      left: 50%;
+      bottom: 92px;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 398px;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: rgba(34, 34, 34, 0.95);
+      color: white;
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.16);
+      font-size: 14px;
+      line-height: 1.45;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 380px) {
+      .summary-grid,
+      .milestones,
+      .actions {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .coupon-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  
+    /* Trail (산책로) */
+    .trail-wrap {
+      margin-top: 14px;
+      background: linear-gradient(180deg,#e9f6ff,#f7fbff);
+      border-radius: 24px;
+      padding: 14px 12px 18px;
+      border: 1px solid #e6eef7;
+      position: relative;
+      overflow: hidden;
+    }
+    .trail {
+      position: relative;
+      height: 180px;
+      border-radius: 16px;
+      background: radial-gradient(120px 60px at 20% 80%, #cfead3 0%, transparent 60%),
+                  radial-gradient(140px 70px at 70% 60%, #c3e2c8 0%, transparent 60%),
+                  linear-gradient(180deg,#cfe9ff 0%, #eaf6ff 100%);
+    }
+    .path {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 10px;
+      bottom: 10px;
+      width: 6px;
+      border-radius: 999px;
+      background: linear-gradient(180deg,#ffffff 0%, #e6f1ff 100%);
+      opacity: 0.9;
+    }
+    .node {
+      position: absolute;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #cfd8e6;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      font-size: 10px;
+      color: #4a5a70;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .node.done { background: #ffb15d; }
+    .node-label {
+      position: absolute;
+      left: calc(50% + 12px);
+      transform: translateY(-50%);
+      font-size: 11px;
+      color: #4a5a70;
+      white-space: nowrap;
+    }
+    .runner {
+      position: absolute;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      display:flex;align-items:center;justify-content:center;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+      font-size: 16px;
+      transition: top 0.25s ease;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-label">로컬 마트 혜택 앱</div>
+        <div class="topbar-title">MS MART</div>
+      </div>
+      <div class="topbar-icon">🛒</div>
+    </div>
+
+    <div class="content">
+      <section class="hero-card">
+        <div class="hero-sub">오늘도 걸을수록 혜택이 커져요</div>
+        <div class="hero-title">할인 상품 확인하고<br />걸음 리워드까지 받기</div>
+        <div class="hero-desc">오늘의 특가를 확인하고, 8000보를 달성하면 오프라인 매장에서 바로 사용할 수 있는 쿠폰이 발급됩니다.</div>
+
+        <div class="summary-grid">
+          <div class="summary-box">
+            <div class="summary-label">오늘 걸음</div>
+            <div class="summary-value" id="heroSteps">0보</div>
+          </div>
+          <div class="summary-box">
+            <div class="summary-label">보유 포인트</div>
+            <div class="summary-value" id="heroPoints">0P</div>
+          </div>
+          <div class="summary-box">
+            <div class="summary-label">쿠폰 상태</div>
+            <div class="summary-value" id="heroCoupon">대기</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="section-icon">🏷️</div>
+            <div class="section-title">오늘의 할인 상품</div>
+          </div>
+          <div class="hint">오프라인 특가</div>
+        </div>
+
+        <div class="product-list">
+          <div class="product-card">
+            <div class="product-left">
+              <div class="product-thumb">🥬</div>
+              <div class="product-info">
+                <div class="product-name">알배기배추</div>
+                <div class="product-desc">오늘의 특가 상품</div>
+              </div>
+            </div>
+            <div class="product-price">1,470원</div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-left">
+              <div class="product-thumb">🥩</div>
+              <div class="product-info">
+                <div class="product-name">한돈 생목살 100g</div>
+                <div class="product-desc">신선식품 할인 행사</div>
+              </div>
+            </div>
+            <div class="product-price">1,570원</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="section-icon">👟</div>
+            <div class="section-title">만보기 리워드</div>
+          </div>
+          <div class="hint">Space 1번 = 1보</div>
+        </div>
+
+        <div class="trail-wrap">
+          <div class="trail">
+            <div class="path"></div>
+
+            <!-- nodes -->
+            <div class="node" id="n2000" style="top: 150px;"></div>
+            <div class="node-label" style="top:150px;">2000</div>
+
+            <div class="node" id="n4000" style="top: 115px;"></div>
+            <div class="node-label" style="top:115px;">4000</div>
+
+            <div class="node" id="n6000" style="top: 80px;"></div>
+            <div class="node-label" style="top:80px;">6000</div>
+
+            <div class="node" id="n8000" style="top: 45px;"></div>
+            <div class="node-label" style="top:45px;">8000</div>
+
+            <div class="runner" id="runner">🏃</div>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-card">
+            <div class="stat-label">현재 걸음 수</div>
+            <div class="stat-value" id="stepCount">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">보유 포인트</div>
+            <div class="stat-value point-text" id="pointCount">0P</div>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-head">
+            <span>오늘 목표 진행률</span>
+            <span id="progressText">0 / 8000보</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="milestones">
+          <div class="milestone" id="mile2000">2000보<br>+5P</div>
+          <div class="milestone" id="mile4000">4000보<br>+5P</div>
+          <div class="milestone" id="mile6000">6000보<br>+5P</div>
+          <div class="milestone" id="mile8000">8000보<br>쿠폰 발급</div>
+        </div>
+
+        <div class="guide-box">
+          키보드에서 <strong>Space</strong>를 누르면 걸음 수가 1씩 올라갑니다.<br />
+          걸음 수는 매일 24시간마다 리셋되고, 8000보를 달성하면 실사용 가능한 쿠폰이 생성됩니다.
+        </div>
+
+        <div class="actions">
+          <button class="primary-btn" id="simulateBtn">+100보 빠르게 테스트</button>
+          <button class="secondary-btn" id="resetBtn">오늘 기록 초기화</button>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="section-icon">🎟️</div>
+            <div class="section-title">마트 방문 쿠폰</div>
+          </div>
+          <div class="hint">8000보 달성 시 자동 발급</div>
+        </div>
+
+        <div id="couponArea"></div>
+      </section>
+    </div>
+
+    <div class="bottom-nav">
+      <div class="nav-item active">
+        <div class="nav-icon">🏠</div>
+        <div>홈</div>
+      </div>
+      <div class="nav-item">
+        <div class="nav-icon">🔥</div>
+        <div>행사</div>
+      </div>
+      <div class="nav-item">
+        <div class="nav-icon">🎁</div>
+        <div>쿠폰</div>
+      </div>
+      <div class="nav-item">
+        <div class="nav-icon">👤</div>
+        <div>MY</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap">
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'msmartPedometerState';
+    const DAY_MS = 24 * 60 * 60 * 1000;
+
+    const stepCountEl = document.getElementById('stepCount');
+    const pointCountEl = document.getElementById('pointCount');
+    const progressTextEl = document.getElementById('progressText');
+    const progressFillEl = document.getElementById('progressFill');
+    const couponAreaEl = document.getElementById('couponArea');
+    const toastEl = document.getElementById('toast');
+    const heroStepsEl = document.getElementById('heroSteps');
+    const heroPointsEl = document.getElementById('heroPoints');
+    const heroCouponEl = document.getElementById('heroCoupon');
+
+    const milestoneEls = {
+      2000: document.getElementById('mile2000'),
+      4000: document.getElementById('mile4000'),
+      6000: document.getElementById('mile6000'),
+      8000: document.getElementById('mile8000'),
+    };
+
+    const runnerEl = document.getElementById('runner');
+    const nodeMap = {
+      2000: document.getElementById('n2000'),
+      4000: document.getElementById('n4000'),
+      6000: document.getElementById('n6000'),
+      8000: document.getElementById('n8000'),
+    };
+
+
+    let state = loadState();
+    ensureFreshDay();
+    render();
+
+    function defaultState() {
+      const now = Date.now();
+      return {
+        steps: 0,
+        points: 0,
+        rewardedMilestones: [],
+        lastReset: now,
+        coupon: null
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          steps: parsed.steps || 0,
+          points: parsed.points || 0,
+          rewardedMilestones: Array.isArray(parsed.rewardedMilestones) ? parsed.rewardedMilestones : [],
+          lastReset: parsed.lastReset || Date.now(),
+          coupon: parsed.coupon || null
+        };
+      } catch (error) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function ensureFreshDay() {
+      const now = Date.now();
+      const needReset = now - state.lastReset >= DAY_MS;
+
+      if (needReset) {
+        const currentPoints = state.points;
+        state = defaultState();
+        state.points = currentPoints;
+        saveState();
+        showToast('24시간이 지나 오늘 걸음 수와 쿠폰이 새로 시작됐어요.');
+      } else if (state.coupon && now > state.coupon.expiresAt) {
+        state.coupon = null;
+        saveState();
+      }
+    }
+
+    function formatNumber(num) {
+      return Number(num).toLocaleString('ko-KR');
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add('show');
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 2200);
+    }
+
+    function bump(el) {
+      el.classList.add('bump');
+      clearTimeout(el.bumpTimer);
+      el.bumpTimer = setTimeout(() => {
+        el.classList.remove('bump');
+      }, 180);
+    }
+
+    function addSteps(amount = 1) {
+      ensureFreshDay();
+      state.steps += amount;
+      checkRewards();
+      saveState();
+      render();
+      bump(stepCountEl);
+    }
+
+    function checkRewards() {
+      const rewardSteps = [2000, 4000, 6000];
+
+      rewardSteps.forEach(stepTarget => {
+        if (state.steps >= stepTarget && !state.rewardedMilestones.includes(stepTarget)) {
+          state.points += 5;
+          state.rewardedMilestones.push(stepTarget);
+          showToast(stepTarget + '보 달성! +5포인트가 적립됐어요.');
+          bump(pointCountEl);
+        }
+      });
+
+      if (state.steps >= 8000 && !state.rewardedMilestones.includes(8000)) {
+        state.rewardedMilestones.push(8000);
+        state.coupon = createCoupon();
+        showToast('8000보 달성! 오프라인 전용 할인 쿠폰이 발급됐어요.');
+      }
+    }
+
+    function createCoupon() {
+      const createdAt = Date.now();
+      return {
+        code: generateCouponCode(12),
+        createdAt,
+        expiresAt: createdAt + DAY_MS,
+        title: 'MS MART 방문 감사 쿠폰',
+        discountText: '5,000원 이상 구매 시 1,000원 할인',
+        detailText: '오프라인 매장 계산대에서 바로 사용 가능'
+      };
+    }
+
+    function generateCouponCode(length) {
+      let code = '';
+      for (let i = 0; i < length; i++) {
+        code += Math.floor(Math.random() * 10);
+      }
+      return code;
+    }
+
+    function getRemainingTime(expiresAt) {
+      const diff = expiresAt - Date.now();
+      if (diff <= 0) return '사용 가능 시간이 만료됐습니다.';
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      return hours + '시간 ' + minutes + '분 남음';
+    }
+
+    function createBarsFromCode(code) {
+      const widths = [2, 3, 4, 2, 5, 3, 2, 4, 1, 3];
+      let html = '';
+      for (let i = 0; i < code.length; i++) {
+        const digit = Number(code[i]);
+        const width = widths[digit];
+        html += `<span class="bar" style="width:${width}px"></span>`;
+        html += `<span style="width:${digit % 2 === 0 ? 2 : 1}px"></span>`;
+        if (digit % 3 === 0) {
+          html += `<span class="bar" style="width:1px"></span>`;
+        }
+      }
+      return html;
+    }
+
+    function renderCoupon() {
+      ensureFreshDay();
+
+      if (!state.coupon) {
+        couponAreaEl.innerHTML = `
+          <div class="coupon-card">
+            <div class="coupon-empty">
+              아직 발급된 쿠폰이 없어요.<br />
+              오늘 <strong>8000보</strong>를 달성하면 <strong>5,000원 이상 구매 시 1,000원 할인</strong> 쿠폰이 생성됩니다.
+            </div>
+          </div>
+        `;
+        heroCouponEl.textContent = '대기';
+        return;
+      }
+
+      const remaining = getRemainingTime(state.coupon.expiresAt);
+      const expired = Date.now() > state.coupon.expiresAt;
+      heroCouponEl.textContent = expired ? '만료' : '발급';
+
+      couponAreaEl.innerHTML = `
+        <div class="coupon-card ${expired ? '' : 'active'}">
+          <div class="coupon-chip">오프라인 전용 쿠폰</div>
+          <div class="coupon-head">
+            <div class="coupon-title">${state.coupon.title}</div>
+            <div class="coupon-status">${expired ? '만료됨' : '사용 가능'}</div>
+          </div>
+          <div class="coupon-discount">${state.coupon.discountText}</div>
+          <div class="coupon-desc">${state.coupon.detailText}<br />계산대에서 아래 바코드를 보여주세요.</div>
+          <div class="coupon-benefits">
+            <div class="benefit-tag">당일 발급 후 24시간 유효</div>
+            <div class="benefit-tag">오프라인 계산대 즉시 사용</div>
+            <div class="benefit-tag">1인 1회 사용 가능</div>
+          </div>
+          <div class="barcode">
+            <div class="bars">${createBarsFromCode(state.coupon.code)}</div>
+            <div class="barcode-number">${state.coupon.code}</div>
+          </div>
+          <div class="coupon-meta">
+            발급 시각: ${new Date(state.coupon.createdAt).toLocaleString('ko-KR')}<br />
+            유효 시간: ${remaining}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMilestones() {
+      Object.keys(milestoneEls).forEach(key => {
+        const numKey = Number(key);
+        if (state.rewardedMilestones.includes(numKey)) {
+          milestoneEls[numKey].classList.add('done');
+        } else {
+          milestoneEls[numKey].classList.remove('done');
+        }
+      });
+    }
+
+    function render() {
+      // runner 위치 계산 (0~8000)
+      const max = 8000;
+      const clamped = Math.min(state.steps, max);
+      const start = 150; // px (2000 위치)
+      const end = 30; // px (최상단)
+      const ratio = clamped / max;
+      const y = start - (start - end) * ratio;
+      runnerEl.style.top = y + 'px';
+
+      // node 활성화
+      Object.keys(nodeMap).forEach(k => {
+        if (state.steps >= Number(k)) nodeMap[k].classList.add('done');
+        else nodeMap[k].classList.remove('done');
+      });
+
+
+      stepCountEl.textContent = formatNumber(state.steps);
+      pointCountEl.textContent = formatNumber(state.points) + 'P';
+      heroStepsEl.textContent = formatNumber(state.steps) + '보';
+      heroPointsEl.textContent = formatNumber(state.points) + 'P';
+
+      const progress = Math.min((state.steps / 8000) * 100, 100);
+      progressFillEl.style.width = progress + '%';
+      progressTextEl.textContent = formatNumber(state.steps) + ' / 8,000보';
+
+      renderMilestones();
+      renderCoupon();
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.code === 'Space') {
+        const tag = document.activeElement ? document.activeElement.tagName : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        event.preventDefault();
+        addSteps(1);
+      }
+    });
+
+    document.getElementById('simulateBtn').addEventListener('click', () => {
+      addSteps(100);
+      showToast('테스트용으로 100보가 추가됐어요.');
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      const keepPoints = state.points;
+      state = defaultState();
+      state.points = keepPoints;
+      saveState();
+      render();
+      showToast('오늘 걸음 수와 쿠폰이 초기화됐어요.');
+    });
+
+    setInterval(() => {
+      ensureFreshDay();
+      render();
+    }, 60000);
+  </script>
+</body>
+</html>
